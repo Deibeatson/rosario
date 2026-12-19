@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2B3A5C">
+  <meta name="description" content="Santo Rosario: el misterio del día con sus oraciones completas, en letra grande.">
+  <title>Santo Rosario</title>
+
+  <!-- Íconos generados a partir de la imagen enviada por el usuario -->
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Santo Rosario">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top" id="arriba">
+    <div class="top-row">
+      <p class="fecha" id="fecha">&nbsp;</p>
+      <div class="fuente" role="group" aria-label="Tamaño de la letra">
+        <button type="button" class="btn-fuente" id="btn-menos" aria-label="Letra más pequeña">A−</button>
+        <button type="button" class="btn-fuente" id="btn-mas" aria-label="Letra más grande">A+</button>
+      </div>
+    </div>
+    <div class="emblema-marco">
+      <img class="emblema" src="icons/icon-192.png" width="96" height="96" alt="">
+    </div>
+    <p class="sitio-titulo">Santo Rosario</p>
+    <div class="adorno" aria-hidden="true"><span></span><b>&#10013;</b><span></span></div>
+    <p class="hoy-etiqueta" id="hoy-etiqueta">Misterio de hoy</p>
+    <h1 class="misterio-hoy" id="misterio-hoy">Santo Rosario</h1>
+    <p class="dias" id="dias"></p>
+  </header>
+
+  <main>
+    <nav class="selector" aria-label="Elegir otro grupo de misterios">
+      <p class="selector-titulo">Ver otros misterios:</p>
+      <div class="selector-botones" id="selector-botones">
+        <button type="button" class="btn-grupo" data-grupo="gozosos">Gozosos</button>
+        <button type="button" class="btn-grupo" data-grupo="luminosos">Luminosos</button>
+        <button type="button" class="btn-grupo" data-grupo="dolorosos">Dolorosos</button>
+        <button type="button" class="btn-grupo" data-grupo="gloriosos">Gloriosos</button>
+      </div>
+      <button type="button" class="btn-volver-hoy" id="btn-volver-hoy" hidden>Volver al misterio de hoy</button>
+    </nav>
+
+    <details class="bloque" id="inicio">
+      <summary>Oraciones del inicio</summary>
+      <div class="bloque-contenido" id="inicio-contenido"></div>
+    </details>
+
+    <nav class="saltos" aria-label="Ir a un misterio">
+      <p class="saltos-titulo">Ir al misterio:</p>
+      <div class="saltos-botones">
+        <a class="btn-salto" href="#misterio-1">1°</a>
+        <a class="btn-salto" href="#misterio-2">2°</a>
+        <a class="btn-salto" href="#misterio-3">3°</a>
+        <a class="btn-salto" href="#misterio-4">4°</a>
+        <a class="btn-salto" href="#misterio-5">5°</a>
+      </div>
+    </nav>
+
+    <div id="misterios"></div>
+
+    <details class="bloque" id="final">
+      <summary>Oraciones finales</summary>
+      <div class="bloque-contenido" id="final-contenido"></div>
+    </details>
+
+    <div class="reinicio">
+      <button type="button" class="btn-reiniciar" id="btn-reiniciar">Borrar las marcas de las Avemarías</button>
+    </div>
+  </main>
+
+  <button type="button" class="btn-subir" id="btn-subir" aria-label="Subir al inicio de la página">↑ Subir</button>
+
+  <noscript>
+    <p class="aviso-noscript">Para mostrar el misterio del día, esta página necesita JavaScript activado.</p>
+  </noscript>
+
+  <script src="js/rosario.js"></script>
+</body>
+</html>
