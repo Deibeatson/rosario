@@ -153,6 +153,9 @@
   }
 
   /* ---------- Construcción del contenido ---------- */
+  // Primera frase del Avemaría: el texto completo solo aparece una vez, al inicio.
+  var AVE_CORTA = "Dios te salve, María, llena eres de gracia\u2026";
+
   function htmlOracion(o, nombreAlterno) {
     return '<div class="oracion">' +
       '<p class="oracion-nombre">' + escapar(nombreAlterno || o.nombre) + '</p>' +
@@ -167,7 +170,7 @@
       ' aria-pressed="' + (hecha ? "true" : "false") + '"' +
       ' aria-label="Avemaría ' + aveIdx + ' de 10. Toca para marcarla.">' +
       '<span class="ave-num" aria-hidden="true">' + (hecha ? "\u2713" : String(aveIdx)) + '</span>' +
-      '<span class="ave-texto">' + escapar(ORACIONES.ave.texto) + '</span>' +
+      '<span class="ave-texto">' + escapar(AVE_CORTA) + '</span>' +
       '</button>';
   }
 
@@ -176,7 +179,8 @@
       htmlOracion(ORACIONES.credo) +
       htmlOracion(ORACIONES.padre);
     for (var i = 1; i <= 3; i++) {
-      inicio += htmlOracion(ORACIONES.ave, "Avemaría " + i);
+      inicio += (i === 1) ? htmlOracion(ORACIONES.ave, "Avemaría " + i)
+        : htmlOracion({ texto: AVE_CORTA }, "Avemaría " + i);
     }
     inicio += htmlOracion(ORACIONES.gloria);
     document.getElementById("inicio-contenido").innerHTML = inicio;
